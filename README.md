@@ -19,16 +19,36 @@ One or two players on one computer, with a keyboard, gamepads or joysticks. Ther
 | Kick | G | . | B |
 | Jump | H | / | A |
 | Overtime | R | Right Shift | Y |
+| Guard | T | L | LB or RB |
 
-Alone, both sets work, and so do Z X C V beside the arrows. The game shows the letters printed on your own keyboard. The second player can join at any time: press 2, or Back on a pad.
+Alone, both sets work, and so do Z X C V B beside the arrows. The game shows the letters printed on your own keyboard. The second player can join at any time: press 2, or Back on a pad.
 
 Esc pauses, M mutes, 0 is full screen, 9 changes the graphics quality. Music and sound each have their own volume in Settings.
+
+## Moves
+
+| Move | How |
+|---|---|
+| Four punches, four kicks | Keep pressing, and mix them as you like |
+| High kick, leg sweep | Up and kick, down and kick |
+| Headbutt, body blow | Up and punch, down and punch |
+| Back kick, elbow | Back and kick, back and punch: hits whoever is behind you |
+| Blow to both sides, whirling kick | Jump and punch together, jump and kick together |
+| In the air | Kick to fly, back and kick to hit behind you, punch to swipe, down and punch to stamp |
+| Running | Punch to charge, kick to slide, jump then kick for a long flying kick |
+| Guard | Hold guard. Raised just as a blow lands, it is a counter |
+| Roll | A direction and guard |
+| From a guard | Punch to shove, kick to sweep, jump to backflip |
+| Knocked down | Guard while falling to land on your feet, punch or kick on the ground to come up kicking |
+| Grab | Walk into someone, then punch, kick, back and kick, or jump |
+
+![The page of moves in the game](docs/moves.jpg)
 
 ## The night
 
 - **Three heroes:** Rosa Quill, who is all-round trouble, Bo Tanner, who is slow and throws people, and Ines Falk, who is fast and never on the ground.
 - **Seven places, seven bosses,** each with a scene before and after, and things that hurt whoever is standing there, them included.
-- **Combos, grabs, throws, running attacks, jump kicks** and Overtime, which knocks everybody down.
+- **More than 30 moves:** combos, grabs, throws, moves for people behind you, guards and counters, and Overtime, which knocks everybody down.
 - **Things to pick up:** spanners, bottles, shovels, pillows, and food off the floor.
 - **Easy, medium and hard.** Easy never runs out of goes.
 
@@ -68,6 +88,8 @@ No libraries, downloads, image files or sound files. The renderer, the models (s
 node tools/bake.mjs    # sculpt the models (after changing tools/models)
 node tools/build.mjs   # make index.html
 node tools/bot.mjs     # pretend players fight through every place
+node tools/moves.mjs   # every move, with the buttons a person would press
+node tools/poses.mjs out   # a picture of every move
 node tools/play.mjs hard two   # the real page, with real key presses, start to end
 node tools/pads.mjs    # gamepads, joystick, touch, joining, saving
 node tools/fuzz.mjs    # random keys through every screen

@@ -17,12 +17,13 @@ export class Actor {
     const g = this.g, size = s.size || 1; this.t += dt; if (this.yaw === null || s.snap) this.yaw = s.yaw; else { const d = wrapA(s.yaw - this.yaw); this.yaw += d * (1 - exp(-dt * (s.turn || 16))); } this.old.set(this.now);
     const base = s.still ? sample(s.still, s.t || 0, tmp2) : guard; if (s.walk) { this.ph += s.walk * dt / ((g.th + g.sn) * size * lerp(1.35, 2.7, s.run || 0)); gait(this.ph, s.run || 0, s.carry ? ovh : s.still ? stand : base, tmp, !s.carry); } else if (s.move) { sample(s.move, s.t, tmp); } else { tmp.set(s.carry ? ovh : base); const w = sin(this.t * (s.tired ? 5 : 2.6)), q = s.still ? .4 : 1; tmp[2] += w * .010 * q - .006; tmp[7] += w * .022; tmp[14] += w * .016 * q; tmp[17] += w * .020 * q; tmp[9] += sin(this.t * .7) * .06; if (!s.still && !s.carry) { tmp[0] += sin(this.t * 1.3) * .012; } }
     if (s.talk) { tmp[10] += sin(this.t * 7.1) * .06 + sin(this.t * 11.3) * .04; tmp[9] += sin(this.t * 2.3) * .10; tmp[17] += (.5 + .5 * sin(this.t * 3.1)) * .22 * s.talk; tmp[15] += (.5 + .5 * sin(this.t * 2.7 + 1)) * .16 * s.talk; }
-    if (s.look) { tmp[9] += s.look[0]; tmp[10] += s.look[1]; } const src = s.mirror ? mirror(tmp) : tmp, k = this.fresh || s.snap ? 1 : 1 - exp(-dt * (s.fast || 26)); for (let i = 0; i < PN; i++) this.pose[i] += (src[i] - this.pose[i]) * k; if (s.spin) this.pose[3] = src[3];
+    if (s.look) { tmp[9] += s.look[0]; tmp[10] += s.look[1]; } const src = s.mirror ? mirror(tmp) : tmp; if (s.move !== this.lm) { this.lm = s.move; const d = this.pose[3] - src[3]; if (Math.abs(d) > PI) this.pose[3] = src[3] + wrapA(d); } const k = this.fresh || s.snap ? 1 : 1 - exp(-dt * (s.fast || 26)); for (let i = 0; i < PN; i++) this.pose[i] += (src[i] - this.pose[i]) * k; if (s.spin) this.pose[3] = src[3];
     if (s.breathe !== undefined) this.pose[7] += s.breathe; const j = s.shake ? sin(this.t * 90) * s.shake : 0, M = mulT(trs(s.x + j, s.y, s.z || 0, this.yaw, 0, 0, size), s.tilt ? trs(0, 0, g.hip, s.tilt[0], s.tilt[1], s.tilt[2]) : ID); if (s.tilt) { const q = mulT(M, trs(0, 0, -g.hip)); for (let i = 0; i < 12; i++) M[i] = q[i]; }
     solve(g, this.pose, M, this.F); this.st.w = s.wind; tail(g, this.F, this.st, max(dt, 1e-3), s.grav ?? 1); skin(g, this.F, this.now, 0); if (this.fresh || s.snap) this.old.set(this.now); this.fresh = false; this.M = M; this.size = size;
   }
   draw(R, o) { R.body('c_' + this.kind, this.now, this.old, o); }
   hand(side) { return this.F[side > 0 ? 5 : 8]; } // frame of the left (1) or right (-1) wrist; local -z is out of the arm, +x is where a grip points
+  foot(side) { return this.F[side > 0 ? 11 : 14]; } // left (1) or right (-1)
   head() { return this.F[2]; } at(b, p) { return xp(this.F[b], p); }
 }
 const ID = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0]; void cos; void min; void PI;
