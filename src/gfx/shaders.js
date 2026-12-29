@@ -18,7 +18,7 @@ layout(location=4) in vec4 iR0;layout(location=5) in vec4 iR1;layout(location=6)
 uniform vec3 uB0,uB1;uniform float uTime;
 #ifdef SKIN
 layout(location=11) in vec4 aBn;layout(location=12) in vec4 aBw;uniform sampler2D uBones;
-vec4 bn(int k,int row){ivec3 b=ivec3(aBn.xyz+.5)*3+k;return texelFetch(uBones,ivec2(b.x,row),0)*aBw.x+texelFetch(uBones,ivec2(b.y,row),0)*aBw.y+texelFetch(uBones,ivec2(b.z,row),0)*aBw.z;}
+vec4 bn(int k,int row){ivec3 b=ivec3(aBn.xyz+.5)*3+k;return (texelFetch(uBones,ivec2(b.x,row),0)*aBw.x+texelFetch(uBones,ivec2(b.y,row),0)*aBw.y+texelFetch(uBones,ivec2(b.z,row),0)*aBw.z)/(aBw.x+aBw.y+aBw.z);}
 #endif
 `;
 const FLAT=`
