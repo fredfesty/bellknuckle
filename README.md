@@ -92,6 +92,7 @@ node tools/moves.mjs   # every move, with the buttons a person would press
 node tools/poses.mjs out   # a picture of every move
 node tools/play.mjs hard two   # the real page, with real key presses, start to end
 node tools/pads.mjs    # gamepads, joystick, touch, joining, saving
+node tools/volume.mjs  # volume settings by key, mouse and gamepad
 node tools/fuzz.mjs    # random keys through every screen
 ```
 

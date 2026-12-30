@@ -1,0 +1,13 @@
+// The volume settings: down goes down, up goes up, and neither jumps round at the end. Keyboard, mouse and gamepad: node tools/volume.mjs
+import { open } from './shot.mjs';
+const g = await open({ query: 'test=1&q=low', w: 960, h: 540 }); let bad = 0; const eq = async (n, js, want) => { const r = JSON.stringify(await g.eval(js)), ok = r === JSON.stringify(want); if (!ok) bad++; console.log(ok ? 'ok  ' : 'FAIL', n, ok ? '' : r + ' wanted ' + JSON.stringify(want)); };
+await g.eval(`(()=>{window.st=(n=1)=>{for(let i=0;i<n;i++)T.step(1/60,true)};window.K=c=>{dispatchEvent(new KeyboardEvent('keydown',{code:c}));st(2);dispatchEvent(new KeyboardEvent('keyup',{code:c}));st(2)};
+window.C=(id,f)=>{const b=T.ui.btn.find(b=>b.id===id),r=T.ui.c.getBoundingClientRect(),k=r.height/720,x=r.left+(b.x+b.w*f)*k,y=r.top+(b.y+b.h/2)*k;dispatchEvent(new MouseEvent('mousedown',{clientX:x,clientY:y}));st(2);dispatchEvent(new MouseEvent('mouseup',{clientX:x,clientY:y}));st(2)};
+window.PD=[];navigator.getGamepads=()=>PD;window.B=b=>{PD[0].buttons[b]={pressed:true,value:1};st(2);PD[0].buttons[b]={pressed:false,value:0};st(2)};
+window.run=(id,v,f,n)=>{T.G.opt[id]=v;T.ui.focus=id;st(1);const L=[];for(let i=0;i<n;i++){f(id);L.push(T.G.opt[id])}return L};st(5);T.go('options',{from:'title'});st(5)})()`);
+for (const id of ['mus', 'sfx']) {
+  for (const [how, down, up] of [['arrow keys', `()=>K('ArrowLeft')`, `()=>K('ArrowRight')`], ['mouse on the arrows', `i=>C(i,.46)`, `i=>C(i,.94)`], ['mouse beside the value', `i=>C(i,.66)`, `i=>C(i,.74)`]]) { await eq(id + ' down, ' + how, `run('${id}',3,${down},5)`, [2, 1, 0, 0, 0]); await eq(id + ' up, ' + how, `run('${id}',7,${up},5)`, [8, 9, 10, 10, 10]); }
+}
+await g.eval(`(PD[0]={index:0,id:'p',connected:true,mapping:'standard',axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false,value:0}))},st(3))`); for (const id of ['mus', 'sfx']) { await eq(id + ' down, gamepad', `run('${id}',1,()=>B(14),3)`, [0, 0, 0]); await eq(id + ' up, gamepad', `run('${id}',9,()=>B(15),3)`, [10, 10, 10]); }
+await eq('what is saved is what is shown', `(run('mus',5,()=>K('ArrowLeft'),1),JSON.parse(localStorage['bellknuckle.opt']).mus)`, 4); await eq('loudness follows', `(()=>{const L=[];for(let v=0;v<=10;v++){T.G.opt.mus=T.G.opt.sfx=v;L.push([T.A.mv,T.A.sv])}return L[0][0]===0&&L[0][1]===0&&L.every((q,i)=>!i||q[0]>L[i-1][0]&&q[1]>L[i-1][1])})()`, true); await eq('graphics still goes round', `(()=>{T.ui.focus='gfx';st(1);const q=T.G.q;for(let i=0;i<5;i++)K('ArrowLeft');return T.G.q===q})()`, true);
+console.log(bad ? bad + ' FAILED' : 'all ok'); g.close(); setTimeout(() => process.exit(bad ? 1 : 0), 300);
